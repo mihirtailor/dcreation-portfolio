@@ -1,0 +1,210 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1>Contact Us</h1>
+      <p class="hero-subtitle">
+        Ready to start your project? Get in touch and let's create something amazing together.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section section-padding">
+  <div class="container">
+    <div class="contact-content">
+      <!-- Contact Form -->
+      <div class="contact-form-container">
+        <mat-card class="contact-form-card">
+          <mat-card-content>
+            <h2>Send Us a Message</h2>
+            <p class="form-subtitle">
+              Fill out the form below and we'll get back to you within 24 hours.
+            </p>
+
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+              <!-- Name Field -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Full Name</mat-label>
+                <input matInput 
+                       formControlName="name" 
+                       placeholder="Enter your full name"
+                       required>
+                <mat-icon matSuffix>person</mat-icon>
+                <mat-error *ngIf="contactForm.get('name')?.hasError('required')">
+                  Name is required
+                </mat-error>
+                <mat-error *ngIf="contactForm.get('name')?.hasError('minlength')">
+                  Name must be at least 2 characters long
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Email Field -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email Address</mat-label>
+                <input matInput 
+                       formControlName="email" 
+                       placeholder="Enter your email address"
+                       type="email"
+                       required>
+                <mat-icon matSuffix>email</mat-icon>
+                <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
+                  Email is required
+                </mat-error>
+                <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+                  Please enter a valid email address
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Phone Field -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Phone Number (Optional)</mat-label>
+                <input matInput 
+                       formControlName="phone" 
+                       placeholder="Enter your phone number"
+                       type="tel">
+                <mat-icon matSuffix>phone</mat-icon>
+              </mat-form-field>
+
+              <!-- Message Field -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Message</mat-label>
+                <textarea matInput 
+                          formControlName="message" 
+                          placeholder="Tell us about your project, requirements, timeline, or any questions you have..."
+                          rows="6"
+                          required></textarea>
+                <mat-icon matSuffix>message</mat-icon>
+                <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
+                  Message is required
+                </mat-error>
+                <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
+                  Message must be at least 10 characters long
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Submit Button -->
+              <div class="form-actions">
+                <button mat-raised-button 
+                        class="btn-primary submit-btn" 
+                        type="submit"
+                        [disabled]="contactForm.invalid || submitting">
+                  <mat-spinner diameter="20" *ngIf="submitting" class="spinner"></mat-spinner>
+                  <mat-icon *ngIf="!submitting">send</mat-icon>
+                  {{ submitting ? 'Sending...' : 'Send Message' }}
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="contact-info-container">
+        <div class="contact-info">
+          <h2>Get in Touch</h2>
+          <p class="info-subtitle">
+            We're here to help with all your design and printing needs.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <mat-icon>email</mat-icon>
+              </div>
+              <div class="contact-text">
+                <h4>Email Us</h4>
+                <p>info&#64;dcreation.ca</p>
+                <small>We typically respond within 24 hours</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <mat-icon>phone</mat-icon>
+              </div>
+              <div class="contact-text">
+                <h4>Call Us</h4>
+                <p>+1 (416) 123-4567</p>
+                <small>Monday - Friday, 9 AM - 6 PM EST</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <mat-icon>location_on</mat-icon>
+              </div>
+              <div class="contact-text">
+                <h4>Visit Us</h4>
+                <p>Toronto, Ontario<br>Canada</p>
+                <small>By appointment only</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <mat-icon>schedule</mat-icon>
+              </div>
+              <div class="contact-text">
+                <h4>Business Hours</h4>
+                <p>Monday - Friday: 9 AM - 6 PM<br>
+                   Saturday: 10 AM - 4 PM<br>
+                   Sunday: Closed</p>
+                <small>EST (Eastern Standard Time)</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="social-section">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <button mat-icon-button class="social-btn instagram">
+                <mat-icon>camera_alt</mat-icon>
+              </button>
+              <button mat-icon-button class="social-btn facebook">
+                <mat-icon>facebook</mat-icon>
+              </button>
+              <button mat-icon-button class="social-btn twitter">
+                <mat-icon>alternate_email</mat-icon>
+              </button>
+              <button mat-icon-button class="social-btn linkedin">
+                <mat-icon>business</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section section-padding bg-white">
+  <div class="container">
+    <div class="section-header text-center">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to common questions</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item" *ngFor="let faq of faqs">
+        <mat-card class="faq-card">
+          <mat-card-content>
+            <div class="faq-question">
+              <mat-icon>help_outline</mat-icon>
+              <h3>{{ faq.question }}</h3>
+            </div>
+            <p class="faq-answer">{{ faq.answer }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+

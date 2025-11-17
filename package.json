@@ -1,0 +1,29 @@
+{
+  "name": "dcreation-portfolio",
+  "version": "1.0.0",
+  "description": "Modern portfolio website for design and print business",
+  "main": "backend/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "install-backend": "cd backend && npm install",
+    "install-frontend": "cd frontend && npm install",
+    "install-all": "npm run install-backend && npm run install-frontend",
+    "setup": "npm run install-all && npm run build",
+    "postinstall": "npm run install-all"
+  },
+  "keywords": [
+    "design",
+    "print",
+    "portfolio",
+    "angular",
+    "express"
+  ],
+  "author": "DCreation",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

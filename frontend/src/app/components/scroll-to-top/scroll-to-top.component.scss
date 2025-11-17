@@ -1,0 +1,79 @@
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  background-color: var(--primary-color) !important;
+  color: white !important;
+  width: 56px !important;
+  height: 56px !important;
+  box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3) !important;
+  
+  /* Initial hidden state */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  /* Hover effects */
+  &:hover {
+    background-color: var(--primary-dark) !important;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4) !important;
+  }
+
+  /* Active state */
+  &:active {
+    transform: translateY(0) scale(0.95);
+  }
+
+  /* Visible state */
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Icon styling */
+  mat-icon {
+    font-size: 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .scroll-to-top-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 48px !important;
+    height: 48px !important;
+
+    mat-icon {
+      font-size: 20px !important;
+      width: 20px !important;
+      height: 20px !important;
+    }
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top-btn {
+    transition: opacity 0.3s ease;
+    
+    &:hover {
+      transform: none;
+    }
+    
+    &.visible {
+      transform: none;
+    }
+  }
+}
+
+
+
+
+

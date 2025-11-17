@@ -1,0 +1,40 @@
+<div 
+  class="image-container"
+  [ngClass]="class"
+  [ngStyle]="containerStyles"
+  #imageContainer
+  (load)="onImageElementLoad(imageContainer)">
+  
+  <!-- Loading placeholder -->
+  <div 
+    class="image-placeholder"
+    [ngStyle]="placeholderStyles"
+    *ngIf="isLoading && (!lazy || isVisible)">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Error placeholder -->
+  <div 
+    class="image-error"
+    [ngStyle]="placeholderStyles"
+    *ngIf="hasError">
+    <div class="error-icon">📷</div>
+    <span class="error-text">Image not available</span>
+  </div>
+
+  <!-- Actual image -->
+  <img 
+    *ngIf="currentSrc && (!lazy || isVisible)"
+    [src]="currentSrc"
+    [alt]="alt"
+    [ngClass]="class"
+    [loading]="lazy ? 'lazy' : 'eager'"
+    (load)="onImageLoad()"
+    (error)="onImageError()"
+    [style.display]="isLoading || hasError ? 'none' : 'block'">
+</div>
+
+
+
+
+

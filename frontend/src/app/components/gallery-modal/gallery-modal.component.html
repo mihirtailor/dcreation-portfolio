@@ -1,0 +1,57 @@
+<div class="modal-content">
+  <!-- Header -->
+  <div class="modal-header">
+    <div class="modal-title">
+      <h2>{{ data.title }}</h2>
+      <span class="category-badge">{{ data.category }}</span>
+    </div>
+    <button mat-icon-button 
+            class="close-btn" 
+            (click)="close()"
+            aria-label="Close modal">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Image -->
+  <div class="modal-image">
+    <img [src]="data.image" 
+         [alt]="data.title"
+         (load)="onImageLoad()"
+         (error)="onImageError()">
+    
+    <!-- Loading placeholder -->
+    <div class="image-loading" *ngIf="imageLoading">
+      <mat-icon>image</mat-icon>
+      <p>Loading image...</p>
+    </div>
+
+    <!-- Error placeholder -->
+    <div class="image-error" *ngIf="imageError">
+      <mat-icon>broken_image</mat-icon>
+      <p>Failed to load image</p>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="modal-description">
+    <p>{{ data.description }}</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="modal-actions">
+    <button mat-raised-button class="btn-outline" (click)="close()">
+      <mat-icon>close</mat-icon>
+      Close
+    </button>
+    <button mat-raised-button class="btn-primary" (click)="contactUs()">
+      <mat-icon>contact_mail</mat-icon>
+      Interested? Contact Us
+    </button>
+  </div>
+</div>
+
+
+
+
+

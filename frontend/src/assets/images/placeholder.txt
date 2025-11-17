@@ -1,0 +1,70 @@
+DCreation Portfolio - Image Assets Guide
+=======================================
+
+Replace these placeholder files with your actual images.
+All paths are relative to: frontend/src/assets/images/
+
+REQUIRED IMAGE FILES:
+====================
+
+HERO SECTION:
+📁 frontend/src/assets/images/hero/
+- main-banner.jpg (1920x1080) - Main hero background image
+
+ABOUT PAGE:
+📁 frontend/src/assets/images/about/
+- design-process.jpg (600x400) - Our story/process image
+
+📁 frontend/src/assets/images/team/
+- michael-tailor.jpg (300x300) - Lead Designer photo
+- robert-johnson.jpg (300x300) - Print Specialist photo
+
+SERVICES PAGE:
+📁 frontend/src/assets/images/services/
+- business-cards.jpg (400x300) - Business cards sample
+- brochures.jpg (400x300) - Brochures sample  
+- menus.jpg (400x300) - Menu designs sample
+- custom-design.jpg (400x300) - Custom projects sample
+- large-format.jpg (400x300) - Large format printing sample
+
+GALLERY/PORTFOLIO:
+📁 frontend/src/assets/images/gallery/
+- business-card-1.jpg (800x600) - Modern Business Cards
+- menu-1.jpg (800x600) - Restaurant Menu Design  
+- brochure-1.jpg (800x600) - Corporate Brochure
+- flyer-1.jpg (800x600) - Event Flyer
+- wedding-invitation.jpg (800x600) - Wedding Invitations
+- real-estate-brochure.jpg (800x600) - Real Estate Brochure
+- tech-business-card.jpg (800x600) - Tech Startup Cards
+- coffee-menu.jpg (800x600) - Coffee Shop Menu
+
+📁 frontend/src/assets/images/gallery/thumbs/
+- business-card-1-thumb.jpg (400x300) - Thumbnail version
+- menu-1-thumb.jpg (400x300) - Thumbnail version
+- brochure-1-thumb.jpg (400x300) - Thumbnail version
+- flyer-1-thumb.jpg (400x300) - Thumbnail version
+- wedding-invitation-thumb.jpg (400x300) - Thumbnail version
+- real-estate-brochure-thumb.jpg (400x300) - Thumbnail version
+- tech-business-card-thumb.jpg (400x300) - Thumbnail version
+- coffee-menu-thumb.jpg (400x300) - Thumbnail version
+
+IMAGE OPTIMIZATION GUIDELINES:
+==============================
+✅ Format: Use WebP for better compression (fallback to JPG)
+✅ Compression: Optimize with tools like TinyPNG or Squoosh
+✅ Naming: Use kebab-case (lowercase with hyphens)
+✅ Alt Text: Ensure descriptive alt attributes for accessibility
+✅ Responsive: Consider different sizes for different screen densities
+
+FOLDER STRUCTURE:
+================
+frontend/src/assets/images/
+├── hero/
+├── about/
+├── team/
+├── services/
+├── gallery/
+│   └── thumbs/
+└── placeholder.txt (this file)
+
+NOTE: After replacing images, you can delete this placeholder.txt file.

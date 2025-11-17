@@ -1,0 +1,107 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1>Our Gallery</h1>
+      <p class="hero-subtitle">
+        Explore our portfolio of professional design and print work
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section">
+  <div class="container">
+    <div class="filter-content">
+      <h3>Filter by Category</h3>
+      <div class="filter-chips">
+        <mat-chip-listbox (selectionChange)="onCategoryChange($event)">
+          <mat-chip-option 
+            *ngFor="let category of categories" 
+            [value]="category.toLowerCase()"
+            [selected]="selectedCategory === category.toLowerCase()">
+            {{ category }}
+          </mat-chip-option>
+        </mat-chip-listbox>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section section-padding">
+  <div class="container">
+    <!-- Loading Spinner -->
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading gallery...</p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" *ngIf="!loading && filteredItems.length > 0">
+      <div class="gallery-item" 
+           *ngFor="let item of filteredItems; trackBy: trackByFn"
+           (click)="openModal(item)">
+        <mat-card class="gallery-card card-hover">
+          <div class="gallery-image">
+            <img [src]="item.thumbnail" 
+                 [alt]="item.title" 
+                 loading="lazy">
+            <div class="gallery-overlay">
+              <mat-icon class="view-icon">zoom_in</mat-icon>
+              <div class="overlay-content">
+                <h4>{{ item.title }}</h4>
+                <p class="category">{{ item.category }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state text-center" *ngIf="!loading && filteredItems.length === 0">
+      <mat-icon class="empty-icon">photo_library</mat-icon>
+      <h3>No items found</h3>
+      <p>Try selecting a different category or check back later for new work.</p>
+      <button mat-raised-button class="btn-primary" (click)="resetFilter()">
+        <mat-icon>refresh</mat-icon>
+        View All Items
+      </button>
+    </div>
+
+    <!-- Load More Button (for future pagination) -->
+    <div class="load-more text-center" *ngIf="!loading && filteredItems.length > 0">
+      <p class="items-count">Showing {{ filteredItems.length }} items</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" *ngIf="!loading">
+  <div class="container">
+    <div class="cta-content text-center">
+      <h2>Inspired by Our Work?</h2>
+      <p>
+        Ready to create something amazing for your business? Let's discuss your project 
+        and bring your vision to life.
+      </p>
+      <div class="cta-buttons">
+        <button mat-raised-button class="btn-primary" routerLink="/contact">
+          <mat-icon>send</mat-icon>
+          Start Your Project
+        </button>
+        <button mat-raised-button class="btn-outline" routerLink="/services">
+          <mat-icon>info</mat-icon>
+          View Services
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
